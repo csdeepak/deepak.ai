@@ -62,6 +62,14 @@ export const GENERAL_AI_SKILLS = [
   "GenAI Tools",
 ] as const;
 
+/**
+ * A skill's identity: case- and surrounding-whitespace-insensitive (D-075).
+ *
+ * Tags are typed by hand in the admin, so "PyTorch" and "pytorch " are the
+ * realistic way one skill turns into two. `/skills` already matched the
+ * owner's enrichment rows by lowercase name (D-065); every comparison of skill
+ * names goes through this one function so the two rules cannot diverge.
+ */
 export function skillKey(name: string): string {
   return name.trim().toLowerCase();
 }
