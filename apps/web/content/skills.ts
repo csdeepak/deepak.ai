@@ -62,6 +62,10 @@ export const GENERAL_AI_SKILLS = [
   "GenAI Tools",
 ] as const;
 
+export function skillKey(name: string): string {
+  return name.trim().toLowerCase();
+}
+
 /** A project's full skill set: its stored tags plus the audited additions. */
 export function effectiveProjectSkills(
   slug: string,
