@@ -79,7 +79,15 @@ export function effectiveProjectSkills(
   slug: string,
   tags: readonly string[],
 ): string[] {
-  return [...tags, ...(PROJECT_SKILL_ADDITIONS[slug] ?? [])];
+  const seen = new Set<string>();
+  const skills: string[] = [];
+  for (const skill of [...tags, ...(PROJECT_SKILL_ADDITIONS[slug] ?? [])]) {
+    const key = skillKey(skill);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    skills.push(skill);
+  }
+  return skills;
 }
 
 /** How a skill is claimed — drives how `/skills` groups and labels it. */
