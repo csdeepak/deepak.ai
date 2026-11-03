@@ -74,7 +74,16 @@ export function skillKey(name: string): string {
   return name.trim().toLowerCase();
 }
 
-/** A project's full skill set: its stored tags plus the audited additions. */
+/**
+ * A project's full skill set: its stored tags plus the audited additions,
+ * each skill once.
+ *
+ * An addition that has since been promoted into the stored tags (asmos's
+ * "Agentic AI", dental-ai-pipeline's "Computer Vision") used to come back
+ * twice, which listed the project twice under that skill on `/skills` and
+ * doubled its edge in the hero graph (D-075). The first spelling wins, so a
+ * stored tag reads exactly as the project's own page shows it.
+ */
 export function effectiveProjectSkills(
   slug: string,
   tags: readonly string[],
