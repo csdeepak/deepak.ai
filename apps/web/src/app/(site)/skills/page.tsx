@@ -55,6 +55,10 @@ interface SkillEntry {
 
 function buildSkillIndex(projects: Project[], enrichment: Skill[]): SkillEntry[] {
   // Skill → the projects using it, from stored tags plus the audited additions.
+  // Grouped by `skillKey`, the same identity `effectiveProjectSkills` de-dupes
+  // by: each project yields a skill once, so no list names a project twice
+  // (D-075), and "PyTorch" on one project and "pytorch" on another are one row.
+  // The first spelling seen is the one shown.
   const byProject = new Map<
     string,
     { name: string; evidence: Array<Pick<Project, "slug" | "title">> }
