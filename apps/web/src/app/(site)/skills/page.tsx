@@ -10,6 +10,7 @@ import {
   GENERAL_AI_SKILLS,
   SKILL_GROUPS,
   effectiveProjectSkills,
+  skillKey,
   type SkillEvidenceKind,
 } from "../../../../content/skills";
 import type { Project, Skill } from "@/types/content";
@@ -54,17 +55,21 @@ interface SkillEntry {
 
 function buildSkillIndex(projects: Project[], enrichment: Skill[]): SkillEntry[] {
   // Skill → the projects using it, from stored tags plus the audited additions.
-  const byProject = new Map<string, Array<Pick<Project, "slug" | "title">>>();
+  const byProject = new Map<
+    string,
+    { name: string; evidence: Array<Pick<Project, "slug" | "title">> }
+  >();
   for (const project of projects) {
     for (const skill of effectiveProjectSkills(project.slug, project.tags)) {
-      const list = byProject.get(skill) ?? [];
-      list.push({ slug: project.slug, title: project.title });
-      byProject.set(skill, list);
+      const key = skillKey(skill);
+      const group = byProject.get(key) ?? { name: skill, evidence: [] };
+      group.evidence.push({ slug: project.slug, title: project.title });
+      byProject.set(key, group);
     }
   }
 
-  const entries: SkillEntry[] = [...byProject.entries()]
-    .map(([name, evidence]) => ({ name, kind: "project" as const, evidence }))
+  const entries: SkillEntry[] = [...byProject.values()]
+    .map(({ name, evidence }) => ({ name, kind: "project" as const, evidence }))
     // Most-evidenced first: a skill three projects rely on says more than one
     // used once. Alphabetical within a tier, so the order is stable and not
     // an implied ranking between equals.
