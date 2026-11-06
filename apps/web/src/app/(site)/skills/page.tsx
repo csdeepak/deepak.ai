@@ -103,10 +103,10 @@ function buildSkillIndex(projects: Project[], enrichment: Skill[]): SkillEntry[]
   // items were re-entered by hand — trading a working page for an empty one.
   // A skill entered in admin gains its context/category/current; a skill only
   // in the taxonomy is untouched; a skill only in admin is appended.
-  const byName = new Map(entries.map((entry) => [entry.name.toLowerCase(), entry]));
+  const byName = new Map(entries.map((entry) => [skillKey(entry.name), entry]));
 
   for (const skill of enrichment) {
-    const existing = byName.get(skill.title.toLowerCase());
+    const existing = byName.get(skillKey(skill.title));
     if (existing) {
       existing.context = skill.context || undefined;
       existing.category = skill.category || undefined;
@@ -124,7 +124,7 @@ function buildSkillIndex(projects: Project[], enrichment: Skill[]): SkillEntry[]
       current: skill.current,
     };
     entries.push(added);
-    byName.set(added.name.toLowerCase(), added);
+    byName.set(skillKey(added.name), added);
   }
 
   return entries;
