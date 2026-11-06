@@ -84,15 +84,15 @@ function buildSkillIndex(projects: Project[], enrichment: Skill[]): SkillEntry[]
 
   // Self-reported groups, minus anything a project already evidences — a skill
   // with real backing belongs in the evidenced group, not listed twice.
-  const claimed = new Set(entries.map((entry) => entry.name));
+  const claimed = new Set(entries.map((entry) => skillKey(entry.name)));
   for (const [list, kind] of [
     [FOUNDATIONAL_SKILLS, "foundation"],
     [GENERAL_AI_SKILLS, "practice"],
   ] as const) {
     for (const name of list) {
-      if (claimed.has(name)) continue;
+      if (claimed.has(skillKey(name))) continue;
       entries.push({ name, kind, evidence: [] });
-      claimed.add(name);
+      claimed.add(skillKey(name));
     }
   }
 
