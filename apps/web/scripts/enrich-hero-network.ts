@@ -28,7 +28,6 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import {
-  PROJECT_SKILL_ADDITIONS,
   FOUNDATIONAL_SKILLS,
   GENERAL_AI_SKILLS,
   effectiveProjectSkills,
@@ -172,10 +171,8 @@ function fib(i: number, n: number): Vec3 {
  *   and end of the scroll" the owner asked for — see the flight-rail bookend
  *   selection in NeuralFace3DScene.tsx, which looks these two up by name.
  */
-const HERO_SKILL_ADDITIONS = PROJECT_SKILL_ADDITIONS;
-
 function effectiveTags(proj: ProjectRecord): string[] {
-  return [...proj.tags, ...(HERO_SKILL_ADDITIONS[proj.slug] ?? [])];
+  return effectiveProjectSkills(proj.slug, proj.tags);
 }
 
 /**
