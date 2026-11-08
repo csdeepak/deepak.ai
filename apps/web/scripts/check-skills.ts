@@ -43,6 +43,13 @@ for (const [slug, additions] of Object.entries(PROJECT_SKILL_ADDITIONS)) {
     effectiveProjectSkills(slug, [...additions]),
     [...additions],
   );
+  // Typed differently in the admin — still the same skill, spelled as stored.
+  const retyped = additions.map((skill) => skill.toLowerCase());
+  expectSkills(
+    `${slug}: the same tags in lower case`,
+    effectiveProjectSkills(slug, retyped),
+    retyped,
+  );
 }
 
 console.log(`\n${checked} check(s), ${failures} problem(s)`);
