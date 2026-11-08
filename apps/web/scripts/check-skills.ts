@@ -1,0 +1,49 @@
+/**
+ * Skills guard — a project evidences a skill once (D-075).
+ *
+ * `effectiveProjectSkills` merges a project's stored tags with the audited
+ * `PROJECT_SKILL_ADDITIONS`. Once an addition had been promoted into the
+ * stored tags it came back twice, so production's `/skills` listed asmos
+ * twice under each of three skills and dental-ai-pipeline twice under
+ * Computer Vision. React warned about duplicate keys in dev, nothing failed,
+ * and the doubled counts quietly reordered the most-evidenced-first list.
+ *
+ *   npm run check:skills --workspace=web
+ */
+
+import {
+  PROJECT_SKILL_ADDITIONS,
+  effectiveProjectSkills,
+} from "../content/skills";
+
+let failures = 0;
+let checked = 0;
+
+function expectSkills(label: string, actual: string[], expected: string[]) {
+  checked++;
+  const same =
+    actual.length === expected.length &&
+    actual.every((skill, i) => skill === expected[i]);
+  if (same) {
+    console.log(`  PASS  ${label}`);
+    return;
+  }
+  failures++;
+  console.error(`  FAIL  ${label}`);
+  console.error(`        expected [${expected.join(", ")}]`);
+  console.error(`        got      [${actual.join(", ")}]`);
+}
+
+console.log("\neffectiveProjectSkills — each skill once, stored spelling first");
+
+for (const [slug, additions] of Object.entries(PROJECT_SKILL_ADDITIONS)) {
+  // The production shape: every addition already promoted into the tags.
+  expectSkills(
+    `${slug}: additions already in the stored tags`,
+    effectiveProjectSkills(slug, [...additions]),
+    [...additions],
+  );
+}
+
+console.log(`\n${checked} check(s), ${failures} problem(s)`);
+process.exit(failures === 0 ? 0 : 1);
