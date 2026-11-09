@@ -52,5 +52,11 @@ for (const [slug, additions] of Object.entries(PROJECT_SKILL_ADDITIONS)) {
   );
 }
 
+expectSkills(
+  "unknown project: case and whitespace variants collapse to the first",
+  effectiveProjectSkills("no-such-project", ["Go", "go", " Go "]),
+  ["Go"],
+);
+
 console.log(`\n${checked} check(s), ${failures} problem(s)`);
 process.exit(failures === 0 ? 0 : 1);
