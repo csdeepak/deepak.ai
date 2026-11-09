@@ -57,6 +57,11 @@ expectSkills(
   effectiveProjectSkills("no-such-project", ["Go", "go", " Go "]),
   ["Go"],
 );
+expectSkills(
+  "unknown project: distinct tags pass through in order",
+  effectiveProjectSkills("no-such-project", ["Go", "Rust"]),
+  ["Go", "Rust"],
+);
 
 console.log(`\n${checked} check(s), ${failures} problem(s)`);
 process.exit(failures === 0 ? 0 : 1);
