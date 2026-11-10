@@ -83,5 +83,26 @@ for (const project of published) {
   }
 }
 
+let links = 0;
+const repeated: string[] = [];
+for (const { name, slugs } of evidence.values()) {
+  links += slugs.length;
+  const twice = slugs.filter((slug, i) => slugs.indexOf(slug) !== i);
+  if (twice.length > 0) repeated.push(`${name} (${[...new Set(twice)].join(", ")})`);
+}
+checked++;
+if (repeated.length === 0) {
+  console.log(
+    `  PASS  ${published.length} published projects → ${evidence.size} skills, ` +
+      `${links} evidence links, none repeated`,
+  );
+} else {
+  failures++;
+  console.error(
+    `  FAIL  ${repeated.length} of ${evidence.size} skills list a project twice ` +
+      `(React duplicate keys, inflated sort): ${repeated.join("; ")}`,
+  );
+}
+
 console.log(`\n${checked} check(s), ${failures} problem(s)`);
 process.exit(failures === 0 ? 0 : 1);
