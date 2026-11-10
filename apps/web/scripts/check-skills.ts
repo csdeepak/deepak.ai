@@ -8,12 +8,19 @@
  * Computer Vision. React warned about duplicate keys in dev, nothing failed,
  * and the doubled counts quietly reordered the most-evidenced-first list.
  *
+ * The first section builds the shapes that caused it from
+ * `PROJECT_SKILL_ADDITIONS` itself, so editing the additions cannot quietly
+ * disarm the guard. The second groups the published projects in
+ * content/site.ts the way `/skills` does and checks the result.
+ *
  *   npm run check:skills --workspace=web
  */
 
+import { projects } from "../content/site";
 import {
   PROJECT_SKILL_ADDITIONS,
   effectiveProjectSkills,
+  skillKey,
 } from "../content/skills";
 
 let failures = 0;
@@ -62,6 +69,19 @@ expectSkills(
   effectiveProjectSkills("no-such-project", ["Go", "Rust"]),
   ["Go", "Rust"],
 );
+
+console.log("\n/skills over content/site.ts — no evidence list names a project twice");
+
+// Grouped exactly as buildSkillIndex in app/(site)/skills/page.tsx groups them.
+const evidence = new Map<string, { name: string; slugs: string[] }>();
+const published = projects.filter((project) => project.status === "published");
+for (const project of published) {
+  for (const skill of effectiveProjectSkills(project.slug, project.tags)) {
+    const group = evidence.get(skillKey(skill)) ?? { name: skill, slugs: [] };
+    group.slugs.push(project.slug);
+    evidence.set(skillKey(skill), group);
+  }
+}
 
 console.log(`\n${checked} check(s), ${failures} problem(s)`);
 process.exit(failures === 0 ? 0 : 1);
