@@ -113,6 +113,10 @@ jobs:
         working-directory: apps/web
         run: npm run check:content
 
+      - name: Guard - skills evidence (each project once per skill)
+        working-directory: apps/web
+        run: npm run check:skills
+
       # D-059/D-060/D-061: Dex v2 output guardrails. No secrets are set here,
       # so this runs the OFFLINE + Phase 4 sections only — the INFRA (Upstash,
       # Cloudflare) and LIVE (Gemini) sections skip themselves when their env
