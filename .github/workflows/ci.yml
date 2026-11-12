@@ -113,6 +113,9 @@ jobs:
         working-directory: apps/web
         run: npm run check:content
 
+      # D-075: a skill promoted from PROJECT_SKILL_ADDITIONS into a project's
+      # stored tags came back twice, so /skills listed the project twice under
+      # it -- visible in production, a dev-only React warning, nothing failed.
       - name: Guard - skills evidence (each project once per skill)
         working-directory: apps/web
         run: npm run check:skills
