@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+- **`/skills` listed a project twice under a skill (D-075).** asmos appeared twice under each of Agentic AI, Multi-Agent Systems and AI Agents, and Dental AI twice under Computer Vision. Each was an audited skill addition later promoted into the project's own tags, and the merge never de-duplicated. The doubled counts also skewed the most-evidenced-first order: Deep Learning (3 projects) now ranks above Computer Vision (2), and the three ASMOS skills drop to the single-project tier where they belong. Skill names now compare case- and whitespace-insensitively everywhere on the page. The hero generator shared the bug through a private copy and now calls the same function; the committed hero data is unchanged.
+
 ### Changed
 - **The seven design answers (D-074).** The hero's Dex pill has a gap between its icon and label. The hero headline and support line wrap like the rest of the site. The landing photo strip plays its entrance when it is seen, not off screen at load. Inline links share one underline that fades in. "Selected work" matches the other section headings, and each landing section has its own eyebrow. The hero sub-line cross-fades between beats.
 - The JetBrains Mono preload was measured and kept: without it the hero poster paints ~80ms later.
