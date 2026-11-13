@@ -58,7 +58,9 @@ npm run check:bundle --workspace=web
 ```
 
 Plus the guards, all wired into CI: `check:dex` (34 matcher cases),
-`check:dex-v2` (offline guardrails + Phase 4 wiring), `check:typography`.
+`check:dex-v2` (offline guardrails + Phase 4 wiring), `check:typography`,
+`check:content` (LAW-003, unique slugs), `check:skills` (no project listed
+twice under a skill).
 
 And one that is **local only**, because its input is private:
 `npm run check:profile --workspace=web` checks the site's content and the
