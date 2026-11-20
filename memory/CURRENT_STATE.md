@@ -20,9 +20,9 @@ Details and every before/after number: `DECISIONS.md` → `D-074`.
   poster's LCP is ~80ms later (median of 15 per arm, later in every pair).
 - **Found, not fixed:** `/skills` lists a project twice in 4 evidence lists in
   production (tags and audited additions are joined without de-duplication).
-  Flagged as its own task.
-- To check on the PR preview: the posts rows' new headers (file mode has no
-  posts to render them).
+  Fixed in D-075.
+- The posts rows' new headers were checked on the PR preview: 32px phone /
+  56px desktop, eyebrows "The writing" and "Latest".
 
 ---
 
