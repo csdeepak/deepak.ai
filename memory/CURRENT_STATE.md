@@ -6,7 +6,7 @@
 
 ## D-074 — design answers (latest)
 
-On `feat/d-074-design-answers`, **uncommitted, pending owner review**.
+**Merged to `main` in PR #19.**
 Details and every before/after number: `DECISIONS.md` → `D-074`.
 
 - **The owner said yes to all seven of D-072's design questions.** The hero's
