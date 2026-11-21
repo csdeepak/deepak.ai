@@ -16,6 +16,14 @@ Details: `DECISIONS.md` → `D-075`.
   console's four duplicate-key errors are gone, and the "most-evidenced
   first" order is now honest: Deep Learning above Computer Vision, and the
   three ASMOS skills drop to the single-project tier.
+- **Skill names compare case-insensitively** through one `skillKey`, as the
+  enrichment merge already did.
+- **Production needs only a deploy** — `/skills` is static, the fix is code.
+- **The hero generator** had a private copy of the bug and now shares the
+  fixed function. **`public/hero-face-3d.json` is not regenerated.** It is two
+  months stale anyway (6 of 9 projects), which is KNOWN_LIMITATIONS #18 and an
+  owner call.
+- **New guard `check:skills`** (CI), proven to fail with the fix reverted.
 
 ---
 
