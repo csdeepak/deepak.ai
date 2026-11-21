@@ -2,9 +2,26 @@
 
 > Keep this file current. Update it after every significant piece of work.
 
+**Last updated:** 2026-10-13 (D-075 — `/skills` stops listing a project
+twice)
+
+## D-075 — one skill, one listing (latest)
+
+On `fix/d-075-skills-evidence-dedup`, off `main`, **pending owner review**.
+Details: `DECISIONS.md` → `D-075`.
+
+- **`/skills` duplicates 4 → 0.** asmos was listed twice under three skills
+  and Dental AI twice under Computer Vision. Each was an audited skill
+  addition that had since been promoted into the stored tags. The dev
+  console's four duplicate-key errors are gone, and the "most-evidenced
+  first" order is now honest: Deep Learning above Computer Vision, and the
+  three ASMOS skills drop to the single-project tier.
+
+---
+
 **Last updated:** 2026-10-13 (D-074 — the seven design questions, answered)
 
-## D-074 — design answers (latest)
+## D-074 — design answers
 
 **Merged to `main` in PR #19.**
 Details and every before/after number: `DECISIONS.md` → `D-074`.
@@ -29,7 +46,7 @@ Details and every before/after number: `DECISIONS.md` → `D-074`.
 **Last updated:** 2026-10-13 (D-073 — a safe ingest, and the Dex open
 measured)
 
-## D-073 — safe ingest (latest)
+## D-073 — safe ingest
 
 On `feat/d-073-safe-ingest-and-dex`, stacked on D-072, **uncommitted**.
 Details: `DECISIONS.md` → `D-073`.
