@@ -1514,4 +1514,4 @@ times, Dental AI once). `effectiveProjectSkills` (`content/skills.ts`)
 concatenates a project's tags with the audited additions without
 de-duplicating, which also inflates the evidence counts that order the page.
 It predates D-074 and also feeds the hero-network generator, so it is flagged
-as its own task rather than folded in here.
+as its own task rather than folded in here. Fixed in D-075.
