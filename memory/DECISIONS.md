@@ -1424,8 +1424,7 @@ and noted, since D-073 changes nothing on the answer path.
 ## D-074 — The seven design questions, answered
 
 - **Date:** 2026-10-13.
-- **Status:** Implemented on `feat/d-074-design-answers`, gate-green,
-  uncommitted pending owner review.
+- **Status:** Merged to `main` in PR #19.
 - **Context:** D-072's Decision agent left seven visual changes to the owner
   rather than making them unasked (D-072 → "Deferred to the owner"). The owner
   answered "yes to all". Each was measured before and after with the same
