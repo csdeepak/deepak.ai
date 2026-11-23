@@ -1515,3 +1515,19 @@ concatenates a project's tags with the audited additions without
 de-duplicating, which also inflates the evidence counts that order the page.
 It predates D-074 and also feeds the hero-network generator, so it is flagged
 as its own task rather than folded in here. Fixed in D-075.
+
+## D-075 — A skill is one skill: `/skills` stops listing a project twice
+
+- **Date:** 2026-10-13.
+- **Status:** Implemented on `fix/d-075-skills-evidence-dedup`, gate-green,
+  pending owner review. Found during D-074's console check (D-074 → "Found,
+  not changed").
+- **Context:** measured on production the same day: 4 of the 33 "evidenced
+  by" lists on `/skills` named a project twice — asmos under Agentic AI,
+  Multi-Agent Systems and AI Agents, dental-ai-pipeline under Computer
+  Vision. In dev React logged "Encountered two children with the same key"
+  for both slugs. `effectiveProjectSkills` concatenated a project's stored
+  tags with `PROJECT_SKILL_ADDITIONS` and never de-duplicated, so an addition
+  later promoted into the stored tags came back twice. The doubled count also
+  fed the most-evidenced-first sort.
+
