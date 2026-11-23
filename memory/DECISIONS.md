@@ -1531,3 +1531,15 @@ as its own task rather than folded in here. Fixed in D-075.
   later promoted into the stored tags came back twice. The doubled count also
   fed the most-evidenced-first sort.
 
+### Decision
+
+- **Skill identity is case- and whitespace-insensitive**, through one
+  function, `skillKey` in `content/skills.ts` (`trim().toLowerCase()`).
+  `/skills` already matched the owner's enrichment rows by lowercase name
+  (D-065); a skill that is one thing to the enrichment merge and two to the
+  evidence grouping would be incoherent. Tags are typed by hand in the admin,
+  so "PyTorch" / "pytorch" is the realistic way one skill becomes two, and
+  each half would carry only part of the evidence.
+- **`effectiveProjectSkills` returns each skill once, first spelling
+  winning.** Stored tags come first, so a skill reads exactly as the
+  project's own page shows it.
