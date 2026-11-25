@@ -1552,3 +1552,15 @@ as its own task rather than folded in here. Fixed in D-075.
   copy (`effectiveTags`) with the same bug. That was the drift
   `content/skills.ts` exists to prevent, so it now delegates.
 
+### Measured
+
+`/skills` in the file-mode dev server (`CONTENT_SOURCE=file`), counted from
+the rendered DOM:
+
+| | Before | After |
+| --- | --- | --- |
+| Skills in "Evidenced by shipped work" | 33 | 33 |
+| Evidence links | 50 | 46 |
+| Lists naming a project twice | 4 | **0** |
+| React duplicate-key errors (dev console) | 4, the only errors | **0** errors or warnings, in a fresh tab |
+
