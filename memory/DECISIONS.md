@@ -1543,3 +1543,12 @@ as its own task rather than folded in here. Fixed in D-075.
 - **`effectiveProjectSkills` returns each skill once, first spelling
   winning.** Stored tags come first, so a skill reads exactly as the
   project's own page shows it.
+- **`/skills` groups evidence by `skillKey`** (and the self-report and
+  enrichment matches use it too), so a case variant across two projects is
+  one row, shown in the first spelling seen. Each project yields a skill once
+  and slugs are unique, so no list can name a project twice.
+- **The hero generator now calls the same function.** `enrich-hero-network.ts`
+  imported `effectiveProjectSkills` but never called it: it kept a private
+  copy (`effectiveTags`) with the same bug. That was the drift
+  `content/skills.ts` exists to prevent, so it now delegates.
+
