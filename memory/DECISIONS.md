@@ -1564,3 +1564,8 @@ the rendered DOM:
 | Lists naming a project twice | 4 | **0** |
 | React duplicate-key errors (dev console) | 4, the only errors | **0** errors or warnings, in a fresh tab |
 
+File mode reproduces production's four exactly, so the stored tags for these
+two projects match `site.ts`. Production itself can only be re-measured after
+a deploy: `/skills` is static and the fix is code, so a redeploy is enough —
+no database change.
+
