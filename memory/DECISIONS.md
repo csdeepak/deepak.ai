@@ -1569,3 +1569,12 @@ two projects match `site.ts`. Production itself can only be re-measured after
 a deploy: `/skills` is static and the fix is code, so a redeploy is enough —
 no database change.
 
+**Order of "Evidenced by shipped work".** Before: Python 8 · Computer Vision
+3 · Deep Learning 3 · Agentic AI 2 · AI Agents 2 · Jupyter 2 · Multi-Agent
+Systems 2 · PyTorch 2 · scikit-learn 2 · then 24 single-project skills.
+After: Python 8 · **Deep Learning 3 · Computer Vision 2** · Jupyter 2 ·
+PyTorch 2 · scikit-learn 2 · then 27 single-project skills, alphabetical.
+Agentic AI, AI Agents and Multi-Agent Systems move from 4th / 5th / 7th to
+7th / 9th / 23rd: they were ranked as two-project skills on one project's
+evidence.
+
