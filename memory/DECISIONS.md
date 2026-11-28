@@ -1588,3 +1588,13 @@ Measured by running the real generator against a scratch copy of
   units, because a duplicate doubled that skill's spring and its weight in
   the project's centroid. Wire edges 473 → 478 (the ambient backbone follows
   the positions). Skill and project nodes are identical.
+- **The committed file carries none of this.** It was last generated on
+  2026-08-13 (D-058 Phase B): 6 projects, 22 skills, 26 project-skill edges,
+  zero duplicates. It has no HandCode, Warden or LinkedIn Writer. Any
+  regeneration, with or without this fix, moves every inner node, by up to
+  0.24 world units. The de-duplication accounts for at most 0.020 of that.
+
+Regenerating is an owner decision (it visibly changes the hero, and the hero
+has been deliberately held still), so it is recorded as a known limitation
+rather than done.
+
