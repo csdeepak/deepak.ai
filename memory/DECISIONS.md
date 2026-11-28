@@ -1578,3 +1578,13 @@ Agentic AI, AI Agents and Multi-Agent Systems move from 4th / 5th / 7th to
 7th / 9th / 23rd: they were ranked as two-project skills on one project's
 evidence.
 
+### The hero JSON: the generator would now output different data — not regenerated
+
+Measured by running the real generator against a scratch copy of
+`public/hero-face-3d.json` (the committed file was never written):
+
+- **Pre-fix vs post-fix regeneration:** 50 → 46 project-skill edges (the four
+  duplicates gone); 274 of 280 inner nodes move, by at most 0.020 world
+  units, because a duplicate doubled that skill's spring and its weight in
+  the project's centroid. Wire edges 473 → 478 (the ambient backbone follows
+  the positions). Skill and project nodes are identical.
