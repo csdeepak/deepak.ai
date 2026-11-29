@@ -1609,3 +1609,12 @@ cannot disarm it. It then groups the published projects in `site.ts` as
 checks fail (exit 1) and the content check names exactly the four production
 duplicates. The one that passes is the pass-through control, by design.
 
+**Limit:** the guard mirrors `buildSkillIndex` rather than calling it. Next
+rejects non-standard exports from a page file, so testing the page's own
+grouping would mean moving it into a module. Not done, to keep this change
+small. A regression in the page's grouping alone would not be caught.
+
+**Not changed:** across projects the hero still matches skill nodes by exact
+name, so a case variant between two projects would be two hero nodes. No such
+pair exists in today's content.
+
