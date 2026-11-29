@@ -1598,3 +1598,14 @@ Regenerating is an owner decision (it visibly changes the hero, and the hero
 has been deliberately held still), so it is recorded as a known limitation
 rather than done.
 
+### Guard: `check:skills`
+
+`scripts/check-skills.ts`, in CI after `check:content`. It builds the
+failure's shapes from `PROJECT_SKILL_ADDITIONS` itself — every addition
+already in the stored tags, and again in lower case — so editing the additions
+cannot disarm it. It then groups the published projects in `site.ts` as
+`/skills` does: 9 projects, 33 skills, 46 links, matching the browser count.
+**Proven to fail on revert:** with the old one-line body restored, 14 of 15
+checks fail (exit 1) and the content check names exactly the four production
+duplicates. The one that passes is the pass-through control, by design.
+
