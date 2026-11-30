@@ -1618,3 +1618,10 @@ small. A regression in the page's grouping alone would not be caught.
 name, so a case variant between two projects would be two hero nodes. No such
 pair exists in today's content.
 
+### Gates
+
+typecheck clean · `CONTENT_SOURCE=file` build exit 0 (only the two existing
+`<img>` warnings in the admin `GalleryManager`) · `/` 123.0 kB ≤ 170, `/skills`
+115 kB · `check:dex` 34/34 · `check:dex-v2` 27/27 offline · `check:typography`
+22/22 · `check:content` 0 problems · `check:skills` 15/15 · `check:profile`
+red only on the public CV ("502 tests", "97.7M"), the D-071 owner action.
