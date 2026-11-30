@@ -1625,3 +1625,7 @@ typecheck clean · `CONTENT_SOURCE=file` build exit 0 (only the two existing
 115 kB · `check:dex` 34/34 · `check:dex-v2` 27/27 offline · `check:typography`
 22/22 · `check:content` 0 problems · `check:skills` 15/15 · `check:profile`
 red only on the public CV ("502 tests", "97.7M"), the D-071 owner action.
+Re-run after rebasing onto `main` with D-074: every gate as above, `/` now
+123.0 kB (D-074's trigger), and the built `/skills` HTML has 33 evidence lists,
+46 links, none repeating a project. `check:skills` again fails 14 of 15 with
+the old body restored.
