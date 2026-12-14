@@ -336,7 +336,7 @@
   {
     "id": "project-dental-ai",
     "title": "Dental AI Pipeline",
-    "summary": "The Dental AI Pipeline is Deepak's medical computer vision project for panoramic OPG X-rays. It decomposes the problem into tooth detection, cropping, disease-specific analysis for caries and periodontal bone loss, severity estimation, and structured reporting.",
+    "summary": "The Dental AI Pipeline is Deepak's medical computer vision project for panoramic OPG X-rays. It decomposes the problem into finding and numbering the teeth, locating cavities, flagging abnormal regions for review, and structured reporting. It is a decision-support aid, not a diagnosis.",
     "tags": [
       "dental ai",
       "medical ai",
@@ -354,7 +354,7 @@
       "resume-profile-2026-10"
     ],
     "visibility": "public",
-    "updatedAt": "2026-10-10"
+    "updatedAt": "2026-12-14"
   },
   {
     "id": "project-docksmith",

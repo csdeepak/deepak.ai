@@ -2,7 +2,7 @@
 
 > Known gaps, constraints, and open risks. Keep this honest and current so no one is surprised.
 >
-> **Last reviewed:** 2026-10-13 (D-075).
+> **Last reviewed:** 2026-12-14 (D-076).
 
 This file had drifted badly — until this review it still read "No application
 code exists. Tech stack undecided. Product scope undefined." for a site that is
@@ -16,7 +16,7 @@ of its job.
 | --- | --- | --- | --- |
 | 1 | **Dex v2's LLM path does not run in production.** The Turnstile widget renders but never produces a token, so every question fails closed to the v1 cached matcher. | Dex answers are the older lexical-match quality, on every page. | Diagnosed 2026-09-18: the sitekey is set and Cloudflare is reached, but the challenge never completes. Top suspect is the hostname allowlist (`docs/32` Step 4) — owner-side, needs the Cloudflare dashboard. The error code is now logged to the console to identify it. |
 | 2 | **`/timeline` and `/publications` render empty in production** (measured 2026-10-10), though `content/site.ts` holds the three roles and the survey paper. | The two shelves a recruiter checks first — experience and research — look empty. | **The database has no published rows** — proved on the PR #16 preview, built fresh from the same `DATABASE_URL` as production. Owner: the scoped, admin-safe ingest in `docs/DEPLOY_RUNBOOK.md` §2a (D-073), then redeploy. |
-| 3 | **The public CV carries retired figures** ("502 tests", "97.7M"), and says ASMOS 23.84% where the site says about 22%. | The most-downloaded recruiter artifact disagrees with the site and with the owner's own profile. | It is a Sep 19 build of the resume system. Regenerate there and copy over `public/cv-c-s-deepak.pdf`; `check:profile` stays red until then. D-071. |
+| 3 | **The public CV carries retired figures** ("502 tests", "97.7M", the bone-loss 0.923 — found by D-076's stricter match), and says ASMOS 23.84% where the site says about 22%. | The most-downloaded recruiter artifact disagrees with the site and with the owner's own profile. | It is a Sep 19 build of the resume system. Regenerate there and copy over `public/cv-c-s-deepak.pdf`; `check:profile` stays red until then. D-071. |
 | 4 | **`check:profile` is local-only.** | CI cannot catch drift from the canonical profile. | By design: the profile is private (phone, SRN, notes) and never enters this repo. On CI the guard prints SKIP. Run it before shipping content. |
 | 5 | **No visitor analytics.** | No page views, referrers or device mix, so no design change can be judged by outcome. `docs/02` lists privacy-respecting aggregate analytics as a requirement. | Owner decision: Vercel Web Analytics (cookieless, aggregate) needs a dashboard toggle. Dex's own question and intake logs are the only behavioural data today. |
 | 6 | Dex's curated corpus has real recruiter-facing holes. | Availability, notice period, relocation, certifications are absent. | `docs/31` §7.2. Deliberately absent and should stay absent: salary, visa, anything personal. Two live-battery cases fail on `main` and on D-071 alike ("working on lately" phrasing pair, "what's he bad at"). |
@@ -32,6 +32,8 @@ of its job.
 | 16 | **Touch press states unverified on a real iPhone.** | `:active` was verified with a pointer press; CDP touch never triggers it. | D-072 adds the passive `touchstart` listener iOS Safari needs. Check on a device. |
 | 17 | `animations/tokens.ts` durations drift from the CSS tokens (130/120, 220/200, 320/300, 560/550 ms). | None visible — only `/memory`'s Motion code reads `tokens.ts`. | globals.css is the source of truth (DESIGN_SYSTEM §8). Left deliberately (D-072, C22). |
 | 18 | **The hero's project graph is two months stale.** `public/hero-face-3d.json` was last generated on 2026-08-13: 6 of today's 9 published projects (no HandCode, Warden or LinkedIn Writer) and 22 of 36 skills. | The hero's "network of the work" omits the three newest projects, including HandCode, first on the timeline. | Owner decision: `npm run hero:enrich --workspace=web` moves every inner node, by up to 0.24 world units. D-075's de-duplication enters the hero only on that run. Measured on a scratch copy, it moves the result by at most 0.020. |
+| 19 | **Dex does not know the D-076 projects.** Its corpus still lists the older project set. | Asked about Waymark, the research-writing study, BRE or Agent Hub, Dex cannot answer from its cards. | Refresh `content/dex/` from the profile, under LAW-006 and the Dex guards. D-076. |
+| 20 | **The D-076 projects reach production only after an ingest.** | Until then the live `/projects` shows the old set, and the dental page still shows its retired figures. | Owner: `DEPLOY_RUNBOOK.md` §2a with `--only=projects`, then redeploy. |
 
 Resolved since the last review: the CV now exists (D-068); `/about`,
 `/skills`, `/publications` and `/timeline` are built (D-063–D-065); `/projects`

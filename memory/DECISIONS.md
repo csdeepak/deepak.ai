@@ -1629,3 +1629,91 @@ Re-run after rebasing onto `main` with D-074: every gate as above, `/` now
 123.0 kB (D-074's trigger), and the built `/skills` HTML has 33 evidence lists,
 46 links, none repeating a project. `check:skills` again fails 14 of 15 with
 the old body restored.
+
+## D-076 — Five new projects, and the dental page brought back to the profile
+
+- **Date:** 2026-12-14.
+- **Status:** Implemented on `feat/d-076-new-projects`, gate-green, pending
+  owner review. Production needs an ingest (below).
+- **Context:** the owner asked for the portfolio to catch up with his GitHub.
+  Comparing his repos and the canonical profile (`~/PESU/resume/profile`) with
+  `site.ts` found five verified profile projects missing from the site, and a
+  published dental page still making claims the profile has since retired.
+
+### The dental page
+
+The profile's `do_not_claim` for dental-ai now forbids three things the page
+said:
+
+- **"Periodontal bone-loss classification at 0.9233 macro F1"** — removed. It
+  was measured on radiographs the model had trained on; held out, the team
+  re-measured 7.6%. Stage 4a is an abnormality flag, not a periodontal
+  grading, and severity (4b) is withheld, so the question and problem text no
+  longer promise bone-loss grading or severity estimation.
+- **"Tooth detection mAP@0.5 of 0.810"** — removed. That was the previous
+  front end; the default detector since 11 Oct scores 0.585 on the same test.
+- **"four hospitals"** — now "4 sites" (the Ningxia release's four test splits
+  are four sites; its paper describes three hospitals).
+
+In their place, from the profile's claims: the image-blind control (a molar
+constant that never reads the image scores 0.320 against the pipeline's 0.294
+on tooth-level caries F1), the pre-registered lesion detector that first beat
+it decisively (+10.2 pp on 1,013 lesions from 4 external sites, 2 of 3 cohorts,
+a tie on DENTEX), and numbering under the current detector (63.5% end to end on
+Tufts, 44.5% on a corpus neither detector trained on). Dex's dental card
+carried the same "severity estimation" wording and was fixed with it.
+
+### Why `check:profile` missed it
+
+The profile blocks "0.923"; the page said "0.9233". The guard matched blocked
+terms as whole words, so a longer decimal slipped past. A term ending in a
+decimal fraction now also matches with more digits after it; integers stay
+strict ("444" still cannot match inside "4440"). **Proven:** on `main` the
+guard reported only "four hospitals" in `site.ts`; with the change it also
+reports "0.923" at the 0.9233 line, and both clear with the content fix. It
+also found the same retired bone-loss figure in the public CV PDF.
+
+### Five projects added
+
+Written only from each profile entry's `[[claims]]` and `[story]`, inside its
+`do_not_claim`:
+
+| Slug | Status | Notes |
+| --- | --- | --- |
+| `waymark` | published | Solo, Nov 2026. States no users yet and an unsigned Windows installer. |
+| `research-communication-engine` | published | Solo. Leads with the null result: the skill did not improve reader understanding on average; readers were LLMs; 0.5.0 is an unreleased candidate. |
+| `bob-reliability-engineer` | published | Team of 3, 25 of 34 commits; says what the teammate built, that live IBM Bob was never called, and makes no placement claim. |
+| `deepak-ai` | published | This site. No traffic claim, no stale counts, and it says the Gemini path currently fails closed in production (KNOWN_LIMITATIONS #1). |
+| `agent-hub` | published | Solo, Dec 2026. Held back until the owner made its repo public the same day (checked with `gh repo view`: `isPrivate: false`); says it is days old and used only by its author. |
+
+**Agent Hub waited for its repo to go public.** This repo is public, so even a
+draft entry would have published a private project's details; it was added only
+after the owner made `csdeepak/agent-hub` public.
+
+**LAW-003:** the profile records no origin question for any of the five (its
+`questions` are interview prompts), so each `question` is a draft written from
+the profile's problem statement, listed in the PR for the owner to confirm or
+rewrite.
+
+**Placement is the owner's:** all five are `featured: false`,
+`timelineOrder: null`. They appear on `/projects` and `/skills`, not on the
+landing page's curated timeline or featured row.
+
+### Not done here
+
+- **Dex does not know the new projects.** Its corpus (`content/dex/`) still
+  lists the old project set; refreshing it touches LAW-006 and the Dex
+  guards, so it is its own piece of work.
+- **The public CV** still carries "502 tests", "97.7M" and the bone-loss 0.923
+  figure; it is regenerated in the resume system, not here.
+
+### Gates
+
+typecheck clean · `CONTENT_SOURCE=file` build exit 0 (one retry: an
+intermittent `next/font` failure fetching Google Fonts, also seen on PR #20's
+Vercel preview, unrelated to this change) · `/` 122.8 kB ≤ 170 · `check:dex`
+34/34 · `check:dex-v2` 27/27 offline · `check:typography` 22/22 ·
+`check:content` 17 published items, 0 problems · `check:skills` 15/15 ·
+`check:profile` red only on the public CV. Browser, production build in file
+mode: the new pages and the dental page return 200, no horizontal overflow at 390 or 1440, no console errors; the dental
+page contains neither retired figure.

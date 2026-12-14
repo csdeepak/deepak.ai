@@ -113,6 +113,19 @@ function contentFiles(dir: string): string[] {
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+// A retired decimal is retired at every precision: "0.923" must also catch
+// "0.9233", which the plain word boundary let through on the dental page
+// (D-076). Only terms that end in a decimal fraction extend; an integer such as
+// "444" still cannot match inside "4440".
+const extendsAsDecimal = (term: string) => /\d\.\d+$/.test(term);
+
+function termRe(term: string, inPdf: boolean): RegExp {
+  let tail = "(?!\\w)";
+  if (extendsAsDecimal(term)) tail = "(?![A-Za-z_])";
+  else if (inPdf && /[A-Za-z]$/.test(term)) tail = "";
+  return new RegExp(`(?<!\\w)${escapeRe(term)}${tail}`, "i");
+}
+
 // Comment lines in the .ts content files are notes to maintainers, never shown
 // to a visitor — and the case-insensitive match would otherwise read the verb
 // "render" in a comment as the retired hosting provider "Render".
@@ -129,8 +142,9 @@ console.log(`\nRetired figures — ${profile.blocked.length} blocked term(s) fro
 
 let failures = 0;
 for (const [term, source] of profile.blocked) {
-  // claimcheck.py: (?<!\w)term(?!\w), case-insensitive.
-  const re = new RegExp(`(?<!\\w)${escapeRe(term)}(?!\\w)`, "i");
+  // claimcheck.py: (?<!\w)term(?!\w), case-insensitive — plus decimals at
+  // any precision (termRe).
+  const re = termRe(term, false);
   for (const { file, lines } of files) {
     lines.forEach((line, i) => {
       if (isComment(file, line)) return;
@@ -155,10 +169,7 @@ if (profile.pdfs === null) {
   console.log("\n  SKIP  public PDFs — pypdf is not installed for this Python");
 } else {
   for (const [name, text] of Object.entries(profile.pdfs)) {
-    const hits = profile.blocked.filter(([term]) => {
-      const tail = /[A-Za-z]$/.test(term) ? "" : "(?!\\w)";
-      return new RegExp(`(?<!\\w)${escapeRe(term)}${tail}`, "i").test(text);
-    });
+    const hits = profile.blocked.filter(([term]) => termRe(term, true).test(text));
     if (hits.length === 0) {
       console.log(`  PASS  public/${name}`);
       continue;
