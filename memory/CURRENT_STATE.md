@@ -2,10 +2,30 @@
 
 > Keep this file current. Update it after every significant piece of work.
 
+**Last updated:** 2026-12-14 (D-076 — four new projects, the dental page
+corrected)
+
+## D-076 — new projects (latest)
+
+On `feat/d-076-new-projects`, **pending owner review**. Details:
+`DECISIONS.md` → `D-076`.
+
+- **Four projects published:** Waymark, Research Communication Engine, Bob
+  Reliability Engineer and deepak.ai itself. A fifth profile project is left
+  out: its repo is private and this repo is public. Each `question` is a draft for the owner
+  to confirm (LAW-003).
+- **The dental page no longer claims** the retired 0.9233 bone-loss F1, the old
+  0.810 detection score or "four hospitals".
+- **`check:profile` catches longer decimals** of a retired figure.
+- **Owner, after merge:** ingest the projects (`DEPLOY_RUNBOOK.md` §2a,
+  `--only=projects`), then redeploy; regenerate the CV.
+
+---
+
 **Last updated:** 2026-10-13 (D-075 — `/skills` stops listing a project
 twice)
 
-## D-075 — one skill, one listing (latest)
+## D-075 — one skill, one listing
 
 On `fix/d-075-skills-evidence-dedup`, off `main`, **pending owner review**.
 Details: `DECISIONS.md` → `D-075`.

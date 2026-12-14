@@ -8,6 +8,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+- **Four projects (D-076):** Waymark, Research Communication Engine, Bob Reliability Engineer and deepak.ai. Written only from the verified profile, each with its limits stated.
+
+### Fixed
+- **The dental project page (D-076)** no longer claims the retired 0.9233 bone-loss F1, the previous detector's 0.810 mAP or "four hospitals"; it now reports the image-blind control and the pre-registered lesion detector. `check:profile` now catches a retired decimal written with more digits.
+
 ### Fixed
 - **`/skills` listed a project twice under a skill (D-075).** asmos appeared twice under each of Agentic AI, Multi-Agent Systems and AI Agents, and Dental AI twice under Computer Vision. Each was an audited skill addition later promoted into the project's own tags, and the merge never de-duplicated. The doubled counts also skewed the most-evidenced-first order: Deep Learning (3 projects) now ranks above Computer Vision (2), and the three ASMOS skills drop to the single-project tier where they belong. Skill names now compare case- and whitespace-insensitively everywhere on the page. The hero generator shared the bug through a private copy and now calls the same function; the committed hero data is unchanged.
 
