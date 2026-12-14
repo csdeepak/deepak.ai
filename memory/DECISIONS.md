@@ -1424,8 +1424,7 @@ and noted, since D-073 changes nothing on the answer path.
 ## D-074 — The seven design questions, answered
 
 - **Date:** 2026-10-13.
-- **Status:** Implemented on `feat/d-074-design-answers`, gate-green,
-  uncommitted pending owner review.
+- **Status:** Merged to `main` in PR #19.
 - **Context:** D-072's Decision agent left seven visual changes to the owner
   rather than making them unasked (D-072 → "Deferred to the owner"). The owner
   answered "yes to all". Each was measured before and after with the same
@@ -1515,4 +1514,118 @@ times, Dental AI once). `effectiveProjectSkills` (`content/skills.ts`)
 concatenates a project's tags with the audited additions without
 de-duplicating, which also inflates the evidence counts that order the page.
 It predates D-074 and also feeds the hero-network generator, so it is flagged
-as its own task rather than folded in here.
+as its own task rather than folded in here. Fixed in D-075.
+
+## D-075 — A skill is one skill: `/skills` stops listing a project twice
+
+- **Date:** 2026-10-13.
+- **Status:** Implemented on `fix/d-075-skills-evidence-dedup`, gate-green,
+  pending owner review. Found during D-074's console check (D-074 → "Found,
+  not changed").
+- **Context:** measured on production the same day: 4 of the 33 "evidenced
+  by" lists on `/skills` named a project twice — asmos under Agentic AI,
+  Multi-Agent Systems and AI Agents, dental-ai-pipeline under Computer
+  Vision. In dev React logged "Encountered two children with the same key"
+  for both slugs. `effectiveProjectSkills` concatenated a project's stored
+  tags with `PROJECT_SKILL_ADDITIONS` and never de-duplicated, so an addition
+  later promoted into the stored tags came back twice. The doubled count also
+  fed the most-evidenced-first sort.
+
+### Decision
+
+- **Skill identity is case- and whitespace-insensitive**, through one
+  function, `skillKey` in `content/skills.ts` (`trim().toLowerCase()`).
+  `/skills` already matched the owner's enrichment rows by lowercase name
+  (D-065); a skill that is one thing to the enrichment merge and two to the
+  evidence grouping would be incoherent. Tags are typed by hand in the admin,
+  so "PyTorch" / "pytorch" is the realistic way one skill becomes two, and
+  each half would carry only part of the evidence.
+- **`effectiveProjectSkills` returns each skill once, first spelling
+  winning.** Stored tags come first, so a skill reads exactly as the
+  project's own page shows it.
+- **`/skills` groups evidence by `skillKey`** (and the self-report and
+  enrichment matches use it too), so a case variant across two projects is
+  one row, shown in the first spelling seen. Each project yields a skill once
+  and slugs are unique, so no list can name a project twice.
+- **The hero generator now calls the same function.** `enrich-hero-network.ts`
+  imported `effectiveProjectSkills` but never called it: it kept a private
+  copy (`effectiveTags`) with the same bug. That was the drift
+  `content/skills.ts` exists to prevent, so it now delegates.
+
+### Measured
+
+`/skills` in the file-mode dev server (`CONTENT_SOURCE=file`), counted from
+the rendered DOM:
+
+| | Before | After |
+| --- | --- | --- |
+| Skills in "Evidenced by shipped work" | 33 | 33 |
+| Evidence links | 50 | 46 |
+| Lists naming a project twice | 4 | **0** |
+| React duplicate-key errors (dev console) | 4, the only errors | **0** errors or warnings, in a fresh tab |
+
+File mode reproduces production's four exactly, so the stored tags for these
+two projects match `site.ts`. Production itself can only be re-measured after
+a deploy: `/skills` is static and the fix is code, so a redeploy is enough —
+no database change.
+
+**Order of "Evidenced by shipped work".** Before: Python 8 · Computer Vision
+3 · Deep Learning 3 · Agentic AI 2 · AI Agents 2 · Jupyter 2 · Multi-Agent
+Systems 2 · PyTorch 2 · scikit-learn 2 · then 24 single-project skills.
+After: Python 8 · **Deep Learning 3 · Computer Vision 2** · Jupyter 2 ·
+PyTorch 2 · scikit-learn 2 · then 27 single-project skills, alphabetical.
+Agentic AI, AI Agents and Multi-Agent Systems move from 4th / 5th / 7th to
+7th / 9th / 23rd: they were ranked as two-project skills on one project's
+evidence.
+
+### The hero JSON: the generator would now output different data — not regenerated
+
+Measured by running the real generator against a scratch copy of
+`public/hero-face-3d.json` (the committed file was never written):
+
+- **Pre-fix vs post-fix regeneration:** 50 → 46 project-skill edges (the four
+  duplicates gone); 274 of 280 inner nodes move, by at most 0.020 world
+  units, because a duplicate doubled that skill's spring and its weight in
+  the project's centroid. Wire edges 473 → 478 (the ambient backbone follows
+  the positions). Skill and project nodes are identical.
+- **The committed file carries none of this.** It was last generated on
+  2026-08-13 (D-058 Phase B): 6 projects, 22 skills, 26 project-skill edges,
+  zero duplicates. It has no HandCode, Warden or LinkedIn Writer. Any
+  regeneration, with or without this fix, moves every inner node, by up to
+  0.24 world units. The de-duplication accounts for at most 0.020 of that.
+
+Regenerating is an owner decision (it visibly changes the hero, and the hero
+has been deliberately held still), so it is recorded as a known limitation
+rather than done.
+
+### Guard: `check:skills`
+
+`scripts/check-skills.ts`, in CI after `check:content`. It builds the
+failure's shapes from `PROJECT_SKILL_ADDITIONS` itself — every addition
+already in the stored tags, and again in lower case — so editing the additions
+cannot disarm it. It then groups the published projects in `site.ts` as
+`/skills` does: 9 projects, 33 skills, 46 links, matching the browser count.
+**Proven to fail on revert:** with the old one-line body restored, 14 of 15
+checks fail (exit 1) and the content check names exactly the four production
+duplicates. The one that passes is the pass-through control, by design.
+
+**Limit:** the guard mirrors `buildSkillIndex` rather than calling it. Next
+rejects non-standard exports from a page file, so testing the page's own
+grouping would mean moving it into a module. Not done, to keep this change
+small. A regression in the page's grouping alone would not be caught.
+
+**Not changed:** across projects the hero still matches skill nodes by exact
+name, so a case variant between two projects would be two hero nodes. No such
+pair exists in today's content.
+
+### Gates
+
+typecheck clean · `CONTENT_SOURCE=file` build exit 0 (only the two existing
+`<img>` warnings in the admin `GalleryManager`) · `/` 123.0 kB ≤ 170, `/skills`
+115 kB · `check:dex` 34/34 · `check:dex-v2` 27/27 offline · `check:typography`
+22/22 · `check:content` 0 problems · `check:skills` 15/15 · `check:profile`
+red only on the public CV ("502 tests", "97.7M"), the D-071 owner action.
+Re-run after rebasing onto `main` with D-074: every gate as above, `/` now
+123.0 kB (D-074's trigger), and the built `/skills` HTML has 33 evidence lists,
+46 links, none repeating a project. `check:skills` again fails 14 of 15 with
+the old body restored.

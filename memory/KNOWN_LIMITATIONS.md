@@ -2,7 +2,7 @@
 
 > Known gaps, constraints, and open risks. Keep this honest and current so no one is surprised.
 >
-> **Last reviewed:** 2026-10-13 (D-074).
+> **Last reviewed:** 2026-10-13 (D-075).
 
 This file had drifted badly — until this review it still read "No application
 code exists. Tech stack undecided. Product scope undefined." for a site that is
@@ -31,13 +31,14 @@ of its job.
 | 15 | **Opening Dex costs one ~100–160ms frame** at 4× CPU, with or without its entrance animation. Click-to-paint 112–296ms across runs. | A brief hitch on every open on slow phones; near INP's 200ms "good" line. | D-073 profiled it: Radix Dialog's mount (Presence reads computed `animationName`, FocusScope focuses — each forces style/layout). Removing it means keeping the dialog mounted, which reopens the Turnstile lifecycle D-059/D-060 fixed. |
 | 16 | **Touch press states unverified on a real iPhone.** | `:active` was verified with a pointer press; CDP touch never triggers it. | D-072 adds the passive `touchstart` listener iOS Safari needs. Check on a device. |
 | 17 | `animations/tokens.ts` durations drift from the CSS tokens (130/120, 220/200, 320/300, 560/550 ms). | None visible — only `/memory`'s Motion code reads `tokens.ts`. | globals.css is the source of truth (DESIGN_SYSTEM §8). Left deliberately (D-072, C22). |
-| 18 | **`/skills` shows a project twice in 4 of 33 evidence lists in production** (ASMOS three times, Dental AI once), with React duplicate-key errors in dev. | A visitor sees a repeated link, and the doubled counts change the page's most-evidenced-first order. | `effectiveProjectSkills` in `content/skills.ts` joins a project's tags with the audited additions without de-duplicating. Found in D-074; flagged as its own task, because the same function feeds the hero-network generator. |
+| 18 | **The hero's project graph is two months stale.** `public/hero-face-3d.json` was last generated on 2026-08-13: 6 of today's 9 published projects (no HandCode, Warden or LinkedIn Writer) and 22 of 36 skills. | The hero's "network of the work" omits the three newest projects, including HandCode, first on the timeline. | Owner decision: `npm run hero:enrich --workspace=web` moves every inner node, by up to 0.24 world units. D-075's de-duplication enters the hero only on that run. Measured on a scratch copy, it moves the result by at most 0.020. |
 
 Resolved since the last review: the CV now exists (D-068); `/about`,
 `/skills`, `/publications` and `/timeline` are built (D-063–D-065); `/projects`
 filters by tag (D-067); the font-weight item was withdrawn as not a real win
 (D-067); `CONTRIBUTING.md` describes the real branch workflow (D-067); the
-phone nav overflow, the AA contrast failures and the favicon 404 (D-071).
+phone nav overflow, the AA contrast failures and the favicon 404 (D-071);
+`/skills` listing a project twice (D-075).
 
 ## Open Risks
 

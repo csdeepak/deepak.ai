@@ -62,12 +62,41 @@ export const GENERAL_AI_SKILLS = [
   "GenAI Tools",
 ] as const;
 
-/** A project's full skill set: its stored tags plus the audited additions. */
+/**
+ * A skill's identity: case- and surrounding-whitespace-insensitive (D-075).
+ *
+ * Tags are typed by hand in the admin, so "PyTorch" and "pytorch " are the
+ * realistic way one skill turns into two. `/skills` already matched the
+ * owner's enrichment rows by lowercase name (D-065); every comparison of skill
+ * names goes through this one function so the two rules cannot diverge.
+ */
+export function skillKey(name: string): string {
+  return name.trim().toLowerCase();
+}
+
+/**
+ * A project's full skill set: its stored tags plus the audited additions,
+ * each skill once.
+ *
+ * An addition that has since been promoted into the stored tags (asmos's
+ * "Agentic AI", dental-ai-pipeline's "Computer Vision") used to come back
+ * twice, which listed the project twice under that skill on `/skills` and
+ * doubled its edge in the hero graph (D-075). The first spelling wins, so a
+ * stored tag reads exactly as the project's own page shows it.
+ */
 export function effectiveProjectSkills(
   slug: string,
   tags: readonly string[],
 ): string[] {
-  return [...tags, ...(PROJECT_SKILL_ADDITIONS[slug] ?? [])];
+  const seen = new Set<string>();
+  const skills: string[] = [];
+  for (const skill of [...tags, ...(PROJECT_SKILL_ADDITIONS[slug] ?? [])]) {
+    const key = skillKey(skill);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    skills.push(skill);
+  }
+  return skills;
 }
 
 /** How a skill is claimed — drives how `/skills` groups and labels it. */

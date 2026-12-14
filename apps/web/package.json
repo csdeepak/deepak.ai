@@ -24,6 +24,7 @@
     "check:bundle": "node scripts/check-bundle-budget.mjs",
     "check:typography": "tsx scripts/check-typography.ts",
     "check:content": "tsx scripts/check-content.ts",
+    "check:skills": "tsx scripts/check-skills.ts",
     "check:profile": "tsx scripts/check-profile.ts"
   },
   "dependencies": {

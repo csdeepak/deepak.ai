@@ -58,7 +58,9 @@ npm run check:bundle --workspace=web
 ```
 
 Plus the guards, all wired into CI: `check:dex` (34 matcher cases),
-`check:dex-v2` (offline guardrails + Phase 4 wiring), `check:typography`.
+`check:dex-v2` (offline guardrails + Phase 4 wiring), `check:typography`,
+`check:content` (LAW-003, unique slugs), `check:skills` (no project listed
+twice under a skill).
 
 And one that is **local only**, because its input is private:
 `npm run check:profile --workspace=web` checks the site's content and the
@@ -74,7 +76,7 @@ never reach `/`'s client bundle.
 - **Conventional Commits.** Feature branch → PR → `main`. Don't commit or push
   unless asked, and don't commit onto `main` directly.
 - **Decisions get a D-number** in [`memory/DECISIONS.md`](memory/DECISIONS.md).
-  Currently at D-074. Nothing architectural lands undocumented.
+  Currently at D-075. Nothing architectural lands undocumented.
 - **Update `memory/` and `CHANGELOG.md` as part of finishing**, not after.
 - **Measure, don't estimate.** The handoff log is full of "browser-MEASURED",
   "ported the real scoring against the real JSON", "proven to fail when the fix

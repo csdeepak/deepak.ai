@@ -28,7 +28,6 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import {
-  PROJECT_SKILL_ADDITIONS,
   FOUNDATIONAL_SKILLS,
   GENERAL_AI_SKILLS,
   effectiveProjectSkills,
@@ -156,12 +155,14 @@ function fib(i: number, n: number): Vec3 {
  * D-058 Phase B — real, owner-provided skill vocabulary for the hero graph
  * (docs/30 Open Question 3, answered 2026-08-13 by the owner directly).
  *
- * HERO_SKILL_ADDITIONS — skills a project genuinely uses, evidenced by the
- *   2026-08-04 direct code audit (the same evidence backing the Dex
- *   knowledge cards), that never made it into content/site.ts's own `tags`
- *   field. Hero-graph only: does not touch the stored project tags, which
- *   also drive the /projects listing and shouldn't be silently rewritten by
- *   a hero-specific decision.
+ * PROJECT_SKILL_ADDITIONS (content/skills.ts) — skills a project genuinely
+ *   uses, evidenced by the 2026-08-04 direct code audit (the same evidence
+ *   backing the Dex knowledge cards), that never made it into
+ *   content/site.ts's own `tags` field. Does not touch the stored project
+ *   tags, which also drive the /projects listing and shouldn't be silently
+ *   rewritten by a hero-specific decision. Merged with the tags by
+ *   `effectiveProjectSkills`, the same function `/skills` uses, so an
+ *   addition later promoted into the tags is one skill, not two (D-075).
  *
  * FOUNDATIONAL_SKILLS / GENERAL_AI_SKILLS — general skills the owner
  *   self-reported, not tied to one specific project. This is the same
@@ -172,10 +173,8 @@ function fib(i: number, n: number): Vec3 {
  *   and end of the scroll" the owner asked for — see the flight-rail bookend
  *   selection in NeuralFace3DScene.tsx, which looks these two up by name.
  */
-const HERO_SKILL_ADDITIONS = PROJECT_SKILL_ADDITIONS;
-
 function effectiveTags(proj: ProjectRecord): string[] {
-  return [...proj.tags, ...(HERO_SKILL_ADDITIONS[proj.slug] ?? [])];
+  return effectiveProjectSkills(proj.slug, proj.tags);
 }
 
 /**

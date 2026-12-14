@@ -2,11 +2,36 @@
 
 > Keep this file current. Update it after every significant piece of work.
 
+**Last updated:** 2026-10-13 (D-075 — `/skills` stops listing a project
+twice)
+
+## D-075 — one skill, one listing (latest)
+
+On `fix/d-075-skills-evidence-dedup`, off `main`, **pending owner review**.
+Details: `DECISIONS.md` → `D-075`.
+
+- **`/skills` duplicates 4 → 0.** asmos was listed twice under three skills
+  and Dental AI twice under Computer Vision. Each was an audited skill
+  addition that had since been promoted into the stored tags. The dev
+  console's four duplicate-key errors are gone, and the "most-evidenced
+  first" order is now honest: Deep Learning above Computer Vision, and the
+  three ASMOS skills drop to the single-project tier.
+- **Skill names compare case-insensitively** through one `skillKey`, as the
+  enrichment merge already did.
+- **Production needs only a deploy** — `/skills` is static, the fix is code.
+- **The hero generator** had a private copy of the bug and now shares the
+  fixed function. **`public/hero-face-3d.json` is not regenerated.** It is two
+  months stale anyway (6 of 9 projects), which is KNOWN_LIMITATIONS #18 and an
+  owner call.
+- **New guard `check:skills`** (CI), proven to fail with the fix reverted.
+
+---
+
 **Last updated:** 2026-10-13 (D-074 — the seven design questions, answered)
 
-## D-074 — design answers (latest)
+## D-074 — design answers
 
-On `feat/d-074-design-answers`, **uncommitted, pending owner review**.
+**Merged to `main` in PR #19.**
 Details and every before/after number: `DECISIONS.md` → `D-074`.
 
 - **The owner said yes to all seven of D-072's design questions.** The hero's
@@ -20,16 +45,16 @@ Details and every before/after number: `DECISIONS.md` → `D-074`.
   poster's LCP is ~80ms later (median of 15 per arm, later in every pair).
 - **Found, not fixed:** `/skills` lists a project twice in 4 evidence lists in
   production (tags and audited additions are joined without de-duplication).
-  Flagged as its own task.
-- To check on the PR preview: the posts rows' new headers (file mode has no
-  posts to render them).
+  Fixed in D-075.
+- The posts rows' new headers were checked on the PR preview: 32px phone /
+  56px desktop, eyebrows "The writing" and "Latest".
 
 ---
 
 **Last updated:** 2026-10-13 (D-073 — a safe ingest, and the Dex open
 measured)
 
-## D-073 — safe ingest (latest)
+## D-073 — safe ingest
 
 On `feat/d-073-safe-ingest-and-dex`, stacked on D-072, **uncommitted**.
 Details: `DECISIONS.md` → `D-073`.

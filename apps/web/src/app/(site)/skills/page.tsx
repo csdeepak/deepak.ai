@@ -10,6 +10,7 @@ import {
   GENERAL_AI_SKILLS,
   SKILL_GROUPS,
   effectiveProjectSkills,
+  skillKey,
   type SkillEvidenceKind,
 } from "../../../../content/skills";
 import type { Project, Skill } from "@/types/content";
@@ -54,17 +55,25 @@ interface SkillEntry {
 
 function buildSkillIndex(projects: Project[], enrichment: Skill[]): SkillEntry[] {
   // Skill → the projects using it, from stored tags plus the audited additions.
-  const byProject = new Map<string, Array<Pick<Project, "slug" | "title">>>();
+  // Grouped by `skillKey`, the same identity `effectiveProjectSkills` de-dupes
+  // by: each project yields a skill once, so no list names a project twice
+  // (D-075), and "PyTorch" on one project and "pytorch" on another are one row.
+  // The first spelling seen is the one shown.
+  const byProject = new Map<
+    string,
+    { name: string; evidence: Array<Pick<Project, "slug" | "title">> }
+  >();
   for (const project of projects) {
     for (const skill of effectiveProjectSkills(project.slug, project.tags)) {
-      const list = byProject.get(skill) ?? [];
-      list.push({ slug: project.slug, title: project.title });
-      byProject.set(skill, list);
+      const key = skillKey(skill);
+      const group = byProject.get(key) ?? { name: skill, evidence: [] };
+      group.evidence.push({ slug: project.slug, title: project.title });
+      byProject.set(key, group);
     }
   }
 
-  const entries: SkillEntry[] = [...byProject.entries()]
-    .map(([name, evidence]) => ({ name, kind: "project" as const, evidence }))
+  const entries: SkillEntry[] = [...byProject.values()]
+    .map(({ name, evidence }) => ({ name, kind: "project" as const, evidence }))
     // Most-evidenced first: a skill three projects rely on says more than one
     // used once. Alphabetical within a tier, so the order is stable and not
     // an implied ranking between equals.
@@ -75,15 +84,15 @@ function buildSkillIndex(projects: Project[], enrichment: Skill[]): SkillEntry[]
 
   // Self-reported groups, minus anything a project already evidences — a skill
   // with real backing belongs in the evidenced group, not listed twice.
-  const claimed = new Set(entries.map((entry) => entry.name));
+  const claimed = new Set(entries.map((entry) => skillKey(entry.name)));
   for (const [list, kind] of [
     [FOUNDATIONAL_SKILLS, "foundation"],
     [GENERAL_AI_SKILLS, "practice"],
   ] as const) {
     for (const name of list) {
-      if (claimed.has(name)) continue;
+      if (claimed.has(skillKey(name))) continue;
       entries.push({ name, kind, evidence: [] });
-      claimed.add(name);
+      claimed.add(skillKey(name));
     }
   }
 
@@ -94,10 +103,10 @@ function buildSkillIndex(projects: Project[], enrichment: Skill[]): SkillEntry[]
   // items were re-entered by hand — trading a working page for an empty one.
   // A skill entered in admin gains its context/category/current; a skill only
   // in the taxonomy is untouched; a skill only in admin is appended.
-  const byName = new Map(entries.map((entry) => [entry.name.toLowerCase(), entry]));
+  const byName = new Map(entries.map((entry) => [skillKey(entry.name), entry]));
 
   for (const skill of enrichment) {
-    const existing = byName.get(skill.title.toLowerCase());
+    const existing = byName.get(skillKey(skill.title));
     if (existing) {
       existing.context = skill.context || undefined;
       existing.category = skill.category || undefined;
@@ -115,7 +124,7 @@ function buildSkillIndex(projects: Project[], enrichment: Skill[]): SkillEntry[]
       current: skill.current,
     };
     entries.push(added);
-    byName.set(added.name.toLowerCase(), added);
+    byName.set(skillKey(added.name), added);
   }
 
   return entries;
