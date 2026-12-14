@@ -448,12 +448,12 @@ export const projects: Project[] = [
     title: "Dental AI Pipeline — Automated OPG Analysis",
     status: "published",
     publishedAt: "2026-05-01",
-    updatedAt: "2026-09-30",
+    updatedAt: "2026-12-14",
     relations: [],
     question:
-      "Can a model read a panoramic dental X-ray well enough to flag caries and bone loss a dentist would trust?",
+      "Can a model read a panoramic dental X-ray well enough to point a dentist at the teeth that deserve a closer look?",
     problem:
-      "Panoramic OPG X-rays are among the messiest medical images: all teeth in one frame, overlapping structures, restorations, anatomical variation, and inconsistent image quality. Instead of treating the whole image as one prediction task, we decomposed it into stages — tooth detection, tooth-level cropping, disease-specific analysis for caries and periodontal bone loss, severity estimation, and structured report generation — which made the system more interpretable and far easier to debug. The system is a clinical decision-support tool, not a replacement for dentists: it highlights suspicious teeth that deserve closer examination, aiming at efficiency and consistency during screening.",
+      "Panoramic OPG X-rays are among the messiest medical images: all teeth in one frame, overlapping structures, restorations, anatomical variation, and inconsistent image quality. Instead of treating the whole image as one prediction task, we decomposed it into stages — finding and numbering the teeth, locating cavities, flagging abnormal regions for review, and structured report generation — which made the system more interpretable and far easier to debug. The system is a clinical decision-support tool, not a replacement for dentists: it highlights suspicious teeth that deserve closer examination, aiming at efficiency and consistency during screening.",
     year: 2026,
     projectStatus: "active",
     tags: [
@@ -472,10 +472,11 @@ export const projects: Project[] = [
     role: "Team of 4",
     context: "PES University capstone, guided by Dr. Mamatha H R",
     outcomes: [
-      "Tooth detection mAP@0.5 of 0.810 across the six-stage pipeline",
-      "Periodontal bone-loss classification at 0.9233 macro F1",
-      "58.3% exact FDI tooth-numbering end-to-end, measured through the full pipeline rather than per-stage",
-      "Externally validated on six independent cohorts: 2,000+ images and 6,000+ annotated lesions from four hospitals plus a public AAAI benchmark",
+      "A six-stage pipeline (YOLOv11l detection and segmentation, ResNet18 classifiers) that reads an X-ray end to end on a CPU in 2.4 s",
+      "An image-blind control showed tooth-level caries F1 is dominated by base rates: a molar constant that never reads the image scores 0.320 against the pipeline's 0.294, and five direct fixes to the caries gate failed",
+      "A pre-registered lesion detector was the first to beat that constant decisively: +10.2 percentage points on 1,013 lesions from 4 external sites, passing on 2 of 3 cohorts (a tie on DENTEX)",
+      "Tooth numbering: 63.5% end to end on Tufts under the current detector, and 44.5% on a corpus neither detector trained on",
+      "Tested on six independent cohorts: 2,000+ images and 6,000+ annotated lesions from 4 sites plus a public AAAI benchmark",
       "A 127-check verification suite ties every reported result to a saved artifact, alongside 174 passing unit tests",
       "CPU-only Docker image and a Streamlit demo, so it runs without a GPU",
     ],
