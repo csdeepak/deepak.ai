@@ -2,7 +2,7 @@
 
 > Keep this file current. Update it after every significant piece of work.
 
-**Last updated:** 2026-12-14 (D-076 — four new projects, the dental page
+**Last updated:** 2026-12-14 (D-076 — five new projects, the dental page
 corrected)
 
 ## D-076 — new projects (latest)
@@ -10,10 +10,9 @@ corrected)
 On `feat/d-076-new-projects`, **pending owner review**. Details:
 `DECISIONS.md` → `D-076`.
 
-- **Four projects published:** Waymark, Research Communication Engine, Bob
-  Reliability Engineer and deepak.ai itself. A fifth profile project is left
-  out: its repo is private and this repo is public. Each `question` is a draft for the owner
-  to confirm (LAW-003).
+- **Five projects published:** Waymark, Research Communication Engine, Bob
+  Reliability Engineer, Agent Hub and deepak.ai itself. Each `question` is a
+  draft for the owner to confirm (LAW-003).
 - **The dental page no longer claims** the retired 0.9233 bone-loss F1, the old
   0.810 detection score or "four hospitals".
 - **`check:profile` catches longer decimals** of a retired figure.

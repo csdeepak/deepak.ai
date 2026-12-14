@@ -1630,7 +1630,7 @@ Re-run after rebasing onto `main` with D-074: every gate as above, `/` now
 46 links, none repeating a project. `check:skills` again fails 14 of 15 with
 the old body restored.
 
-## D-076 — Four new projects, and the dental page brought back to the profile
+## D-076 — Five new projects, and the dental page brought back to the profile
 
 - **Date:** 2026-12-14.
 - **Status:** Implemented on `feat/d-076-new-projects`, gate-green, pending
@@ -1673,7 +1673,7 @@ guard reported only "four hospitals" in `site.ts`; with the change it also
 reports "0.923" at the 0.9233 line, and both clear with the content fix. It
 also found the same retired bone-loss figure in the public CV PDF.
 
-### Four projects added; one left out
+### Five projects added
 
 Written only from each profile entry's `[[claims]]` and `[story]`, inside its
 `do_not_claim`:
@@ -1684,17 +1684,18 @@ Written only from each profile entry's `[[claims]]` and `[story]`, inside its
 | `research-communication-engine` | published | Solo. Leads with the null result: the skill did not improve reader understanding on average; readers were LLMs; 0.5.0 is an unreleased candidate. |
 | `bob-reliability-engineer` | published | Team of 3, 25 of 34 commits; says what the teammate built, that live IBM Bob was never called, and makes no placement claim. |
 | `deepak-ai` | published | This site. No traffic claim, no stale counts, and it says the Gemini path currently fails closed in production (KNOWN_LIMITATIONS #1). |
+| `agent-hub` | published | Solo, Dec 2026. Held back until the owner made its repo public the same day (checked with `gh repo view`: `isPrivate: false`); says it is days old and used only by its author. |
 
-**A fifth profile project is not in the repo at all.** Its own repo is private,
-and this repo is public: even a draft entry in `site.ts` would publish its
-details on GitHub. It waits for the owner to decide it should be public.
+**Agent Hub waited for its repo to go public.** This repo is public, so even a
+draft entry would have published a private project's details; it was added only
+after the owner made `csdeepak/agent-hub` public.
 
-**LAW-003:** the profile records no origin question for any of the four (its
+**LAW-003:** the profile records no origin question for any of the five (its
 `questions` are interview prompts), so each `question` is a draft written from
 the profile's problem statement, listed in the PR for the owner to confirm or
 rewrite.
 
-**Placement is the owner's:** all four are `featured: false`,
+**Placement is the owner's:** all five are `featured: false`,
 `timelineOrder: null`. They appear on `/projects` and `/skills`, not on the
 landing page's curated timeline or featured row.
 
@@ -1714,5 +1715,5 @@ Vercel preview, unrelated to this change) · `/` 122.8 kB ≤ 170 · `check:dex`
 34/34 · `check:dex-v2` 27/27 offline · `check:typography` 22/22 ·
 `check:content` 17 published items, 0 problems · `check:skills` 15/15 ·
 `check:profile` red only on the public CV. Browser, production build in file
-mode: the four new pages and the dental page return 200, no horizontal overflow at 390 or 1440, no console errors; the dental
+mode: the new pages and the dental page return 200, no horizontal overflow at 390 or 1440, no console errors; the dental
 page contains neither retired figure.

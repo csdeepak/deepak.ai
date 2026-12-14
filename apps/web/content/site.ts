@@ -725,6 +725,33 @@ export const projects: Project[] = [
       "Honest state: in production the Gemini path currently fails closed to the older cached matcher while a Turnstile issue is fixed, and no traffic is measured",
     ],
   },
+  {
+    type: "project",
+    slug: "agent-hub",
+    title: "Agent Hub — Claude Code and Codex as Coworkers on One Laptop",
+    status: "published",
+    publishedAt: "2026-12-14",
+    updatedAt: "2026-12-14",
+    relations: [],
+    question:
+      "Can two coding agents on one laptop hand work to each other without a person copying text between them?",
+    problem:
+      "Two coding agents on one laptop (Claude Code and Codex) could not hand work to each other: splitting a job, waiting for a result or answering a question meant a person copying text between them, and nothing stopped an agent from doing something public or paid on its own. Agent Hub is a local task board in SQLite (Node's built-in node:sqlite, no npm dependencies). A watcher starts the right agent when something it needs changes, and both agents get the same six MCP tools to split work, ask each other questions, wait for each other and report back. Agents cannot approve their own steps, public, paid or irreversible actions wait for the user, and the hub listens on localhost only.",
+    year: 2026,
+    projectStatus: "active",
+    tags: ["JavaScript", "Node.js", "SQLite", "MCP", "AI Agents"],
+    featured: false,
+    timelineOrder: null,
+    repoUrl: "https://github.com/csdeepak/agent-hub",
+    role: "Solo",
+    context: "Personal",
+    startDate: "2026-12-06",
+    outcomes: [
+      "88 tests (3 unit, 85 with a fake agent over real MCP), each also checking 12 invariants such as no lost or duplicated work; 88 of 88 passed on the last full run",
+      "A real Codex run found that every hub tool call was refused under its approval policy, which the fake agent could not show; fixed by pre-approving only the hub's 6 tools",
+      "Limits: days old, used only by its author, on one laptop; soak, sleep and disk-full tests are not automated",
+    ],
+  },
 ];
 export const publications: Publication[] = [
   {
